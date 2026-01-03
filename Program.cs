@@ -1,7 +1,12 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using ProiectSeminarMP.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDbContext<ProiectSeminarMPContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext") ?? throw new InvalidOperationException("Connection string 'ProiectSeminarMPContext' not found.")));
 
 var app = builder.Build();
 
