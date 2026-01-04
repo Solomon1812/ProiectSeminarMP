@@ -1,12 +1,15 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using ProiectSeminarMP.Data;
+using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<ProiectSeminarMPContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext") ?? throw new InvalidOperationException("Connection string 'ProiectSeminarMPContext' not found.")));
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<CarServiceIdentityContext>();
 
 var app = builder.Build();
 
