@@ -23,12 +23,24 @@ builder.Services.AddDbContext<CarServiceIdentityContext>(options =>
 
 //ACTIVAREA IDENTITY USERS
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
-   //.AddRoles<IdentityRole>()
+   .AddRoles<IdentityRole>()
    .AddEntityFrameworkStores<CarServiceIdentityContext>();
 
+//SECURITATE PAGINI
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminPolicy", policy =>
+    policy.RequireRole("Admin"));
+});
 
+builder.Services.AddRazorPages(options =>
+{
+    //doar clientii logati pot vedea programarile facute
+    options.Conventions.AuthorizeFolder("/Appointments");
 
-
+    //doar adminii pot accesa lista cu toti clientii
+    options.Conventions.AuthorizeFolder("/Clients", "AdminPolicy");
+});
 
 
 

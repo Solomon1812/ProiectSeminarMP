@@ -81,8 +81,12 @@ namespace ProiectSeminarMP.Areas.Identity.Pages.Account
         public class InputModel
         {
             [Required]
-            [Display(Name = "Nume Complet")]
-            public string FullName { get; set; }
+            [Display(Name = "Prenume")]
+            public string FirstName { get; set; } 
+
+            [Required]
+            [Display(Name = "Nume de Familie")]
+            public string LastName { get; set; }
 
             [Required]
             [EmailAddress]
@@ -128,11 +132,14 @@ namespace ProiectSeminarMP.Areas.Identity.Pages.Account
 
                     if (Client == null) Client = new Client();
 
-                    Client.Name = Input.FullName; 
+                    Client.FirstName = Input.FirstName;
+                    Client.LastName = Input.LastName;
                     Client.Email = Input.Email;
 
                     _context.Client.Add(Client);
                     await _context.SaveChangesAsync();
+
+                    var role = await _userManager.AddToRoleAsync(user, "User");
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);

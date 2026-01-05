@@ -15,13 +15,19 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Client.ID" />
             <div class="form-group">
-<span class="text-danger">*</span>
-                <label asp-for="Client.Name" class="control-label"></label>
-                <input asp-for="Client.Name" class="form-control" aria-required="true"/>
-                <span asp-validation-for="Client.Name" class="text-danger"></span>
+                <span class="text-danger">*</span>
+                <label asp-for="Client.FirstName" class="control-label"></label>
+                <input asp-for="Client.FirstName" class="form-control" aria-required="true" />
+                <span asp-validation-for="Client.FirstName" class="text-danger"></span>
             </div>
             <div class="form-group">
-<span class="text-danger">*</span>
+                <span class="text-danger">*</span>
+                <label asp-for="Client.LastName" class="control-label"></label>
+                <input asp-for="Client.LastName" class="form-control" aria-required="true" />
+                <span asp-validation-for="Client.LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
                 <label asp-for="Client.Email" class="control-label"></label>
                 <input asp-for="Client.Email" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Client.Email" class="text-danger"></span>
