@@ -11,6 +11,19 @@ builder.Services.AddDbContext<ProiectSeminarMPContext>(options =>
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<CarServiceIdentityContext>();
 
+
+
+builder.Services.AddDbContext<CarServiceIdentityContext>(options =>
+
+options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext") ?? 
+throw new InvalidOperationException("Connection string 'ProiectSeminarMPContext' not found.")));
+
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<CarServiceIdentityContext>();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
