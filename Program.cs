@@ -2,29 +2,62 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using ProiectSeminarMP.Data;
 using Microsoft.AspNetCore.Identity;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+//CONTEXTUL DE DATE (ProiectSeminarMPContext) --pt clase
 builder.Services.AddDbContext<ProiectSeminarMPContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext") ?? throw new InvalidOperationException("Connection string 'ProiectSeminarMPContext' not found.")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext")
+    ?? throw new InvalidOperationException("Connection string not found.")));
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<CarServiceIdentityContext>();
-
-
-
+//CONTEXTUL DE LOGIN (CarServiceIdentityContext) --pt useri
 builder.Services.AddDbContext<CarServiceIdentityContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext")
+    ?? throw new InvalidOperationException("Connection string not found.")));
 
-options.UseSqlServer(builder.Configuration.GetConnectionString("ProiectSeminarMPContext") ?? 
-throw new InvalidOperationException("Connection string 'ProiectSeminarMPContext' not found.")));
+//ACTIVAREA IDENTITY USERS
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
+   //.AddRoles<IdentityRole>()
+   .AddEntityFrameworkStores<CarServiceIdentityContext>();
 
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options =>
-options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<CarServiceIdentityContext>();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 var app = builder.Build();
+
+var defaultCulture = new CultureInfo("en-US");
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(defaultCulture),
+    SupportedCultures = new List<CultureInfo> { defaultCulture },
+    SupportedUICultures = new List<CultureInfo> { defaultCulture }
+};
+app.UseRequestLocalization(localizationOptions);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

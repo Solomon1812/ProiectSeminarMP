@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProiectSeminarMP.Models
 {
@@ -11,8 +12,10 @@ namespace ProiectSeminarMP.Models
         public string Type { get; set; }
         //exemple servicii : schimbare ulei, itp, mentenanta faruri
 
-        [Required]
-        [Range(1, 10000)]
+        [Column(TypeName = "decimal(6,2)")]
+        [Range(0.01, 500)]
+        [DataType(DataType.Currency)]
+        [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Price { get; set; }
 
         //[Display(Name = "Descriere Detaliata")]
