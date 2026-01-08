@@ -42,7 +42,11 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Clients", "AdminPolicy");
 });
 
+//API
+builder.Services.AddControllers().AddNewtonsoftJson(); 
 
+builder.Services.AddEndpointsApiExplorer(); 
+builder.Services.AddSwaggerGen();           
 
 
 
@@ -71,6 +75,16 @@ var localizationOptions = new RequestLocalizationOptions
     SupportedUICultures = new List<CultureInfo> { defaultCulture }
 };
 app.UseRequestLocalization(localizationOptions);
+
+// Activeaza Swagger 
+if (app.Environment.IsDevelopment())
+{
+    //afisare pagina controllers
+    app.UseSwagger();    
+    app.UseSwaggerUI();  
+}
+
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
