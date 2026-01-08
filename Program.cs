@@ -35,8 +35,9 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddRazorPages(options =>
 {
-    //doar clientii logati pot vedea programarile facute
+    //doar clientii logati au access programarile si review urile facute
     options.Conventions.AuthorizeFolder("/Appointments");
+    options.Conventions.AuthorizeFolder("/Feedbacks");
 
     //doar adminii pot accesa lista cu toti clientii
     options.Conventions.AuthorizeFolder("/Clients", "AdminPolicy");
