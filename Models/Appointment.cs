@@ -17,8 +17,6 @@ namespace ProiectSeminarMP.Models
         public int? CarID { get; set; }
         public Car? Car { get; set; }
 
-        public int? MechanicID { get; set; }
-        public Mechanic? Mechanic { get; set; }
 
         public int? ServiceID { get; set; }
         public Service? Service { get; set; }

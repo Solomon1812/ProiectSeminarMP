@@ -25,7 +25,6 @@ namespace ProiectSeminarMP.Pages.Appointments
         {
             Appointment = await _context.Appointment
                 .Include(a => a.Car)
-                .Include(a => a.Mechanic)
                 .Include(a => a.Service).ToListAsync();
         }
     }

@@ -62,6 +62,7 @@ builder.Services.AddRazorPages(options =>
 
 var app = builder.Build();
 
+//pentru rezolvare , . la numere
 var defaultCulture = new CultureInfo("en-US");
 var localizationOptions = new RequestLocalizationOptions
 {

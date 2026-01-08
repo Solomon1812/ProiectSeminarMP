@@ -28,6 +28,10 @@ namespace ProiectSeminarMP.Pages.Clients
                 return NotFound();
             }
 
+            Client = await _context.Client
+                .Include(c => c.Cars) //feicare client vede masinile lui
+                .FirstOrDefaultAsync(m => m.ID == id);
+
             var client = await _context.Client.FirstOrDefaultAsync(m => m.ID == id);
             if (client == null)
             {

@@ -16,8 +16,8 @@ namespace ProiectSeminarMP.Data
 
         public DbSet<ProiectSeminarMP.Models.Car> Car { get; set; } = default!;
         public DbSet<ProiectSeminarMP.Models.Service> Service { get; set; } = default!;
-        public DbSet<ProiectSeminarMP.Models.Mechanic> Mechanic { get; set; } = default!;
         public DbSet<ProiectSeminarMP.Models.Client> Client { get; set; } = default!;
         public DbSet<ProiectSeminarMP.Models.Appointment> Appointment { get; set; } = default!;
+        public DbSet<ProiectSeminarMP.Models.Feedback> Feedback { get; set; } = default!;
     }
 }

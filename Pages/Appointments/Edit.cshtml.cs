@@ -37,7 +37,6 @@ namespace ProiectSeminarMP.Pages.Appointments
             }
             Appointment = appointment;
            ViewData["CarID"] = new SelectList(_context.Car, "ID", "Brand");
-           ViewData["MechanicID"] = new SelectList(_context.Mechanic, "ID", "Name");
            ViewData["ServiceID"] = new SelectList(_context.Service, "ID", "Type");
             return Page();
         }
