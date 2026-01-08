@@ -75,6 +75,10 @@ namespace ProiectSeminarMP.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PlateNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("VIN")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

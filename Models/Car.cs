@@ -15,6 +15,10 @@ namespace ProiectSeminarMP.Models
 
         [Required]
         [Display(Name = "Numar Inmatriculare")]
+        public string PlateNumber { get; set; } // CJ00XYZ
+        
+        [Required]
+        [Display(Name = "Numar Inmatriculare")]
         public string VIN { get; set; }
 
         //client FK
