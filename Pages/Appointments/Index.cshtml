@@ -82,9 +82,22 @@
                     @Html.DisplayFor(modelItem => item.Client.Email)
                 </td>
                 <td>
-                    <a asp-page="./Edit" asp-route-id="@item.ID">Editare/Recepție</a> |
-                    <a asp-page="./Details" asp-route-id="@item.ID">Detalii</a> |
-                    <a asp-page="./Delete" asp-route-id="@item.ID">Șterge</a>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Edit/Receptie</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                    
+                    @if (item.Status.ToString() == "Finished")
+                    {
+                        @if (item.Feedback == null)
+                        {
+                            <a asp-page="/Feedbacks/Create" asp-route-appointmentId="@item.ID"
+                               class="btn btn-success btn-sm">⭐ Lasă Recenzie</a>
+                        }
+                        else
+                        {
+                            <span class="text-success">✔ Recenzie trimisă</span>
+                        }
+                    }
                 </td>
             </tr>
 }

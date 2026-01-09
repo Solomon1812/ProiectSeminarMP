@@ -13,29 +13,29 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Feedback.AppointmentID" />
+            <input type="hidden" asp-for="Feedback.DatePosted" />
+
             <div class="form-group">
-                <label asp-for="Feedback.Comment" class="control-label"></label>
-                <input asp-for="Feedback.Comment" class="form-control" />
+                <label class="control-label">Cum a fost experienta?</label>
+                <select asp-for="Feedback.Rating" class="form-control">
+                    <option value="5">***** - Excelent</option>
+                    <option value="4">**** - Bine</option>
+                    <option value="3">*** - Mediu</option>
+                    <option value="2">** - Slab</option>
+                    <option value="1">* - Groaznic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Feedback.Comment" class="control-label">Comentariu (pptional)</label>
+                <textarea asp-for="Feedback.Comment" class="form-control"></textarea>
                 <span asp-validation-for="Feedback.Comment" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Feedback.Rating" class="control-label"></label>
-                <input asp-for="Feedback.Rating" class="form-control" aria-required="true"/>
-                <span asp-validation-for="Feedback.Rating" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Feedback.DatePosted" class="control-label"></label>
-                <input asp-for="Feedback.DatePosted" class="form-control" aria-required="true"/>
-                <span asp-validation-for="Feedback.DatePosted" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Feedback.AppointmentID" class="control-label"></label>
-                <select asp-for="Feedback.AppointmentID" class ="form-control" asp-items="ViewBag.AppointmentID" ></select>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Trimite Recenzia" class="btn btn-primary" />
             </div>
         </form>
     </div>
