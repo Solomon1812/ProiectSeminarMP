@@ -18,6 +18,9 @@ namespace ProiectSeminarMP.Models
         [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Price { get; set; }
 
+        [Display(Name = "Durată Estimată (Ore)")]
+        public int DurationHours { get; set; } 
+
         //[Display(Name = "Descriere Detaliata")]
         public string? Description { get; set; } 
 

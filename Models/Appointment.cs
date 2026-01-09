@@ -2,24 +2,39 @@
 
 namespace ProiectSeminarMP.Models
 {
+
+    public enum AppointmentStatus
+    {
+        Pending,   // clientul a cerut, admin nu a confirmat
+        Confirmed, // adminul a introdus masina
+        Finished,  // lucrare gata
+        Canceled   
+    }
     public class Appointment
     {
         public int ID { get; set; }
 
         [DataType(DataType.Date)]
-        public DateTime Date { get; set; }
+        [Display(Name = "Data Dorita")]
+        public DateTime RequestedDate { get; set; } 
 
-        public string? Status { get; set; }
-        // finalizat, in lucru, neinceput
+        [DataType(DataType.Date)]
+        [Display(Name = "Data Finalizare Estimata")]
+        public DateTime? EstimatedFinishDate { get; set; } // = reqDate + service duration
+        public AppointmentStatus Status { get; set; } = AppointmentStatus.Pending; //default
 
 
-        //fiecare programare are 1 masina, 1 mecanic, 1 serviciu
+        public int ClientID { get; set; }
+        public Client Client { get; set; }
+
+        //completat de admin cand vine clientul la unitate
         public int? CarID { get; set; }
         public Car? Car { get; set; }
 
+        public int ServiceID { get; set; }
+        public Service Service { get; set; }
 
-        public int? ServiceID { get; set; }
-        public Service? Service { get; set; }
+        public Feedback? Feedback { get; set; }
 
     }
 }

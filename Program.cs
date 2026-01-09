@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using ProiectSeminarMP.Data;
-using Microsoft.AspNetCore.Identity;
 using System.Globalization;
-using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,9 +40,14 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Appointments");
     options.Conventions.AuthorizeFolder("/Feedbacks");
 
+    options.Conventions.AllowAnonymousToPage("/Services/Index");
+    options.Conventions.AllowAnonymousToPage("/Services/Details");
+
+
     //doar adminii pot accesa lista cu toti clientii
     options.Conventions.AuthorizeFolder("/Clients", "AdminPolicy");
 });
+
 
 //API
 builder.Services.AddControllers().AddNewtonsoftJson(); 
