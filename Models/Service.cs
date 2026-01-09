@@ -25,7 +25,15 @@ namespace ProiectSeminarMP.Models
         public string? Description { get; set; } 
 
         //[Display(Name = "Link Imagine")]
-        public string? ImageUrl { get; set; } 
+        public string? ImageUrl { get; set; }
+
+        public string NameWithPrice
+        {
+            get
+            {
+                return $"{Type} - {Price} RON";
+            }
+        }
 
         public ICollection<Appointment>? Appointments { get; set; }
     }

@@ -28,6 +28,11 @@ namespace ProiectSeminarMP.Pages.Appointments
                 return NotFound();
             }
 
+            var appt = await _context.Appointment
+            .Include(a => a.Service)
+                .FirstOrDefaultAsync(a => a.ID == id);
+
+
             var appointment = await _context.Appointment.FirstOrDefaultAsync(m => m.ID == id);
             if (appointment == null)
             {

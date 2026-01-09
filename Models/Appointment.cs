@@ -16,12 +16,12 @@ namespace ProiectSeminarMP.Models
 
         [DataType(DataType.Date)]
         [Display(Name = "Data Dorita")]
-        public DateTime RequestedDate { get; set; } 
+        public DateTime RequestDate { get; set; } 
 
         [DataType(DataType.Date)]
         [Display(Name = "Data Finalizare Estimata")]
-        public DateTime? EstimatedFinishDate { get; set; } // = reqDate + service duration
-        public AppointmentStatus Status { get; set; } = AppointmentStatus.Pending; //default
+        public DateTime? FinishDate { get; set; } // = reqDate + service duration
+        public AppointmentStatus Status { get; set; } //default Pending
 
 
         public int ClientID { get; set; }

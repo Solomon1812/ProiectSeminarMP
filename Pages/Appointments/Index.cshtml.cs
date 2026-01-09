@@ -24,8 +24,10 @@ namespace ProiectSeminarMP.Pages.Appointments
         public async Task OnGetAsync()
         {
             Appointment = await _context.Appointment
-                .Include(a => a.Car)
-                .Include(a => a.Service).ToListAsync();
+                .Include(a => a.Car)         
+                .Include(a => a.Service)  
+                .Include(a => a.Client)       
+                .ToListAsync();
         }
     }
 }

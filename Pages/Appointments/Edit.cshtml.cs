@@ -23,6 +23,10 @@ namespace ProiectSeminarMP.Pages.Appointments
         [BindProperty]
         public Appointment Appointment { get; set; } = default!;
 
+        public SelectList ServiceSelectList { get; set; } = default!;
+
+        public SelectList CarSelectList { get; set; } = default!;
+
         public async Task<IActionResult> OnGetAsync(int? id)
         {
             if (id == null)
@@ -30,19 +34,43 @@ namespace ProiectSeminarMP.Pages.Appointments
                 return NotFound();
             }
 
-            var appointment =  await _context.Appointment.FirstOrDefaultAsync(m => m.ID == id);
-            if (appointment == null)
+            Appointment = await _context.Appointment
+                .Include(a => a.Client)
+                .Include(a => a.Service)
+                .Include(a => a.Car)
+                .AsNoTracking() 
+                .FirstOrDefaultAsync(m => m.ID == id);
+
+            if (Appointment == null)
             {
                 return NotFound();
             }
-            Appointment = appointment;
-           ViewData["CarID"] = new SelectList(_context.Car, "ID", "Brand");
-           ViewData["ServiceID"] = new SelectList(_context.Service, "ID", "Type");
+
+            PopulateSelectLists();
             return Page();
         }
 
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more information, see https://aka.ms/RazorPagesCRUD.
+        private void PopulateSelectLists()
+        {
+            var services = _context.Service
+                .OrderBy(s => s.Type)
+                .AsNoTracking()
+                .ToList();
+
+            ServiceSelectList = new SelectList(services, "ID", "NameWithPrice", Appointment?.ServiceID);
+
+            if (Appointment?.ClientID != null)
+            {
+                var cars = _context.Car
+                    .Where(c => c.ClientID == Appointment.ClientID)
+                    .OrderBy(c => c.PlateNumber)
+                    .AsNoTracking()
+                    .ToList();
+
+                CarSelectList = new SelectList(cars, "ID", "PlateNumber", Appointment?.CarID);
+            }
+        }
+
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
@@ -50,30 +78,36 @@ namespace ProiectSeminarMP.Pages.Appointments
                 return Page();
             }
 
-            _context.Attach(Appointment).State = EntityState.Modified;
+            var appointmentToUpdate = await _context.Appointment
+                .Include(a => a.Service)
+                .FirstOrDefaultAsync(m => m.ID == Appointment.ID);
 
-            try
+            if (appointmentToUpdate == null)
             {
+                return NotFound();
+            }
+
+            if (await TryUpdateModelAsync<Appointment>(
+                appointmentToUpdate,
+                "Appointment",
+                a => a.RequestDate,
+                a => a.ServiceID,
+                a => a.CarID, // Admin poate adauga masina acum
+                a => a.Status)) // Admin poate schimba statusul
+            {
+
+                var serviceAles = await _context.Service.FindAsync(appointmentToUpdate.ServiceID);
+                if (serviceAles != null)
+                {
+                    appointmentToUpdate.FinishDate = appointmentToUpdate.RequestDate.AddHours(serviceAles.DurationHours);
+                }
+
                 await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!AppointmentExists(Appointment.ID))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                return RedirectToPage("./Index");
             }
 
-            return RedirectToPage("./Index");
-        }
-
-        private bool AppointmentExists(int id)
-        {
-            return _context.Appointment.Any(e => e.ID == id);
+            PopulateSelectLists();
+            return Page();
         }
     }
 }

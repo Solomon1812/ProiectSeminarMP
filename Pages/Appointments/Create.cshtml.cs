@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using ProiectSeminarMP.Data;
 using ProiectSeminarMP.Models;
 
@@ -19,23 +20,44 @@ namespace ProiectSeminarMP.Pages.Appointments
             _context = context;
         }
 
-        public IActionResult OnGet()
-        {
-        ViewData["CarID"] = new SelectList(_context.Car, "ID", "Brand");
-        ViewData["ServiceID"] = new SelectList(_context.Service, "ID", "Type");
-            return Page();
-        }
-
         [BindProperty]
         public Appointment Appointment { get; set; } = default!;
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
+        public SelectList ServiceSelectList { get; set; } = default!;
+        
+        public IActionResult OnGet()
+        {
+            var Appointment = new Appointment();
+
+            PopulateSelectLists(); 
+            return Page();
+        }
+
+        private void PopulateSelectLists()
+        {
+            var services = _context.Service
+                .OrderBy(s => s.Type) 
+                .AsNoTracking()
+                .ToList();
+
+            ServiceSelectList = new SelectList(services, "ID", "NameWithPrice");
+        }
+
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
+                PopulateSelectLists();
                 return Page();
             }
+
+            var serviceAles = await _context.Service.FindAsync(Appointment.ServiceID);
+            if (serviceAles != null)
+            {
+                Appointment.FinishDate = Appointment.RequestDate.AddHours(serviceAles.DurationHours);
+            }
+
+            Appointment.Status = AppointmentStatus.Pending;
 
             _context.Appointment.Add(Appointment);
             await _context.SaveChangesAsync();
