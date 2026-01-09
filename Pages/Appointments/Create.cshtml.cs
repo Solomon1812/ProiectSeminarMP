@@ -45,6 +45,26 @@ namespace ProiectSeminarMP.Pages.Appointments
 
         public async Task<IActionResult> OnPostAsync()
         {
+            var user = User.Identity.Name;
+
+            var clientLogat = await _context.Client.FirstOrDefaultAsync(c => c.Email == user);
+
+            if (clientLogat == null)
+            {
+                clientLogat = new Client
+                {
+                    Email = user,
+                    LastName = "User", 
+                    FirstName = "Nou"
+                };
+                _context.Client.Add(clientLogat);
+                await _context.SaveChangesAsync(); 
+            }
+
+            //client curent face programarea
+            Appointment.ClientID = clientLogat.ID;
+
+
             if (!ModelState.IsValid)
             {
                 PopulateSelectLists();
@@ -63,7 +83,7 @@ namespace ProiectSeminarMP.Pages.Appointments
             await _context.SaveChangesAsync();
 
             TempData["Message"] = "Cererea a fost trimisa! Asteapta confirmarea service ului";
-            TempData["Type"] = "success"; // Pentru culoare verde
+            TempData["Type"] = "success"; 
 
             return RedirectToPage("./Index");
         }
