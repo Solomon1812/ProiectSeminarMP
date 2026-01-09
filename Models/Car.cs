@@ -18,7 +18,7 @@ namespace ProiectSeminarMP.Models
         public string PlateNumber { get; set; } // CJ00XYZ
         
         [Required]
-        [Display(Name = "Numar Inmatriculare")]
+        [Display(Name = "Numar talon")]
         public string VIN { get; set; }
 
         //client FK

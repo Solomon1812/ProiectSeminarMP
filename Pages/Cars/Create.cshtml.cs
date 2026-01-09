@@ -21,27 +21,28 @@ namespace ProiectSeminarMP.Pages.Cars
             _context = context;
         }
 
-        public IActionResult OnGet()
+        public IActionResult OnGet(int? clientId)
         {
-        ViewData["ClientID"] = new SelectList(_context.Set<Client>(), "ID", "Email");
+            // Daca am primit clientId, il setam ca valoare selectata
+            ViewData["ClientID"] = new SelectList(_context.Client, "ID", "Email", clientId);
             return Page();
         }
 
         [BindProperty]
         public Car Car { get; set; } = default!;
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
+                ViewData["ClientID"] = new SelectList(_context.Client, "ID", "Email");
                 return Page();
             }
 
             _context.Car.Add(Car);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage("./Index");
+            return RedirectToPage("/Appointments/Index");
         }
     }
 }

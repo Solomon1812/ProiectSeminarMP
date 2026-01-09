@@ -23,12 +23,21 @@ namespace ProiectSeminarMP.Pages.Appointments
 
         public async Task OnGetAsync()
         {
-            Appointment = await _context.Appointment
-                .Include(a => a.Car)         
-                .Include(a => a.Service)  
+            var query = _context.Appointment
+                .Include(a => a.Car)
+                .Include(a => a.Service)
                 .Include(a => a.Client)
-                .Include(a => a.Feedback)
-                .ToListAsync();
+                .Include(a => a.Feedback) 
+                .AsQueryable();
+
+            // Daca userul NU este Admin, ii aratam doar programarile lui
+            if (!User.IsInRole("Admin") && User.Identity.Name != "Admin1@gmail.com")
+            {
+                query = query.Where(a => a.Client.Email == User.Identity.Name);
+            }
+
+            
+            Appointment = await query.OrderByDescending(a => a.RequestDate).ToListAsync();
         }
     }
 }

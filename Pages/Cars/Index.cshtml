@@ -8,8 +8,17 @@
 <h1>Acestea sunt masinile inregistrate</h1>
 
 <p>
-    <a asp-page="Create">Create New</a>
+    @if (Model.CurrentClientID != null)
+    {
+        <a asp-page="Create" asp-route-clientId="@Model.CurrentClientID" class="btn btn-primary">++Adauga masina pentru acest Client</a>
+        <a asp-page="/Clients/Index" class="btn btn-outline-secondary">Back to list</a>
+    }
+    else
+    {
+        <a asp-page="Create" class="btn btn-primary">Create New Car</a>
+    }
 </p>
+
 <table class="table">
     <thead>
         <tr>

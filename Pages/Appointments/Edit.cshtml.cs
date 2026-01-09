@@ -71,43 +71,54 @@ namespace ProiectSeminarMP.Pages.Appointments
             }
         }
 
-        public async Task<IActionResult> OnPostAsync()
+        public async Task<IActionResult> OnPostAsync(int? ID)
         {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
+            if (ID == null) return NotFound();
 
+            // Incarcam programarea 
             var appointmentToUpdate = await _context.Appointment
                 .Include(a => a.Service)
-                .FirstOrDefaultAsync(m => m.ID == Appointment.ID);
+                .Include(a => a.Client)
+                .Include(a => a.Car)
+                .FirstOrDefaultAsync(m => m.ID == ID);
 
-            if (appointmentToUpdate == null)
+            if (appointmentToUpdate == null) return NotFound();
+
+            appointmentToUpdate.RequestDate = Appointment.RequestDate;
+            appointmentToUpdate.ServiceID = Appointment.ServiceID;
+
+            if (User.Identity.Name != null && User.Identity.Name.Equals("Admin1@gmail.com", StringComparison.OrdinalIgnoreCase))
             {
-                return NotFound();
+                appointmentToUpdate.Status = Appointment.Status;
+                appointmentToUpdate.CarID = Appointment.CarID;
             }
 
-            if (await TryUpdateModelAsync<Appointment>(
-                appointmentToUpdate,
-                "Appointment",
-                a => a.RequestDate,
-                a => a.ServiceID,
-                a => a.CarID, // Admin poate adauga masina acum
-                a => a.Status)) // Admin poate schimba statusul
+            var serviceAles = await _context.Service.FindAsync(appointmentToUpdate.ServiceID);
+            if (serviceAles != null)
             {
+                appointmentToUpdate.FinishDate = appointmentToUpdate.RequestDate.AddHours(serviceAles.DurationHours);
+            }
 
-                var serviceAles = await _context.Service.FindAsync(appointmentToUpdate.ServiceID);
-                if (serviceAles != null)
-                {
-                    appointmentToUpdate.FinishDate = appointmentToUpdate.RequestDate.AddHours(serviceAles.DurationHours);
-                }
+            _context.Attach(appointmentToUpdate).State = EntityState.Modified;
 
+            try
+            {
                 await _context.SaveChangesAsync();
-                return RedirectToPage("./Index");
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!_context.Appointment.Any(e => e.ID == ID))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
             }
 
-            PopulateSelectLists();
-            return Page();
+            return RedirectToPage("./Index");
+
         }
     }
 }

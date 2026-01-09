@@ -39,7 +39,7 @@ namespace ProiectSeminarMP.Pages.Feedbacks
             _context.Feedback.Add(Feedback);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage("./Index");
+            return RedirectToPage("/Appointments/Index");
         }
     }
 }

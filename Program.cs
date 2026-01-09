@@ -38,6 +38,7 @@ builder.Services.AddRazorPages(options =>
 {
     //doar clientii logati au access programarile si review urile facute
     options.Conventions.AuthorizeFolder("/Appointments");
+    options.Conventions.AuthorizeFolder("/Cars");
     options.Conventions.AuthorizeFolder("/Feedbacks");
 
     options.Conventions.AllowAnonymousToPage("/Services/Index");

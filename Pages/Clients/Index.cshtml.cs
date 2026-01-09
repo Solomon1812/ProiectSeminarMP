@@ -26,6 +26,8 @@ namespace ProiectSeminarMP.Pages.Clients
         public async Task OnGetAsync()
         {
             Client = await _context.Client.ToListAsync();
+
+           
         }
     }
 }

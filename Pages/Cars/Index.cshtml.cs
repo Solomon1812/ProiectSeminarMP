@@ -19,12 +19,27 @@ namespace ProiectSeminarMP.Pages.Cars
             _context = context;
         }
 
-        public IList<Car> Car { get;set; } = default!;
+        public IList<Car> Car { get; set; } = default!;
 
-        public async Task OnGetAsync()
+        public int? CurrentClientID { get; set; }
+
+        public async Task OnGetAsync(int? ID)
         {
-            Car = await _context.Car
-                .Include(c => c.Client).ToListAsync();
+            var query = _context.Car
+                .Include(c => c.Client)
+                .AsQueryable();
+
+            if (ID.HasValue)
+            {
+                // FILTRARE DOAR MASINILE CLIENTULUI TRANSMIS
+                query = query.Where(c => c.ClientID == ID);
+
+                CurrentClientID = ID;
+            }
+
+            Car = await query.ToListAsync();
         }
     }
+    
+    
 }

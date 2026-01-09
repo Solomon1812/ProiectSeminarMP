@@ -64,6 +64,11 @@ namespace ProiectSeminarMP.Pages.Appointments
             //client curent face programarea
             Appointment.ClientID = clientLogat.ID;
 
+            ModelState.Remove("Appointment.Client");
+            ModelState.Remove("Appointment.ClientID");
+            ModelState.Remove("Appointment.Service"); // sau ServiceType, depinde cum ai numit
+            ModelState.Remove("Appointment.Car");     // Masina e null la inceput
+            ModelState.Remove("Appointment.Feedback");
 
             if (!ModelState.IsValid)
             {
