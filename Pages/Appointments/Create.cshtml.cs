@@ -62,6 +62,9 @@ namespace ProiectSeminarMP.Pages.Appointments
             _context.Appointment.Add(Appointment);
             await _context.SaveChangesAsync();
 
+            TempData["Message"] = "Cererea a fost trimisa! Asteapta confirmarea service ului";
+            TempData["Type"] = "success"; // Pentru culoare verde
+
             return RedirectToPage("./Index");
         }
     }

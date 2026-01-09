@@ -7,6 +7,14 @@
 
 <h1>Lista programarilor</h1>
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-@(TempData["Type"] ?? "info") alert-dismissible" role="alert">
+        <p>Status:</p> @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
 <p>
     <a asp-page="Create">Create New</a>
 </p>
@@ -14,16 +22,16 @@
     <thead>
         <tr>
             <th>
-                Data Cerută
+                Data ceruta
             </th>
             <th>
-                Data Finalizare (Estimat)
+                Data finalizare (Estimat)
             </th>
             <th>
                 Serviciu
             </th>
             <th>
-                Mașina
+                Masina
             </th>
             <th>
                 Status
@@ -31,7 +39,7 @@
             <th>
                 Client
             </th>
-            <th>Acțiuni</th>
+            <th>Actiuni</th>
         </tr>
     </thead>
     <tbody>
@@ -48,7 +56,7 @@
                     }
                     else
                     {
-                        <span class="text-muted">Se calculează...</span>
+                        <span class="text-muted">Se calculeaza  </span>
                     }
                 </td>
                 <td>
@@ -61,13 +69,13 @@
                     }
                     else
                     {
-                        <span class="text-warning" style="font-style: italic;">Urmează recepția</span>
+                        <span class="text-warning" style="font-style: italic;">Urmeaza receptia</span>
                     }
                 </td>
                 <td>
                     @if (item.Status.ToString() == "Pending")
                     {
-                        <span class="badge bg-warning text-dark">În Așteptare</span>
+                        <span class="badge bg-warning text-dark">in asteptare</span>
                     }
                     else if (item.Status.ToString() == "Confirmed")
                     {
@@ -91,11 +99,11 @@
                         @if (item.Feedback == null)
                         {
                             <a asp-page="/Feedbacks/Create" asp-route-appointmentId="@item.ID"
-                               class="btn btn-success btn-sm">⭐ Lasă Recenzie</a>
+                               class="btn btn-success btn-sm">Lasa recenzie</a>
                         }
                         else
                         {
-                            <span class="text-success">✔ Recenzie trimisă</span>
+                            <span class="text-success">Recenzie trimisa</span>
                         }
                     }
                 </td>

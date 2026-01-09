@@ -33,17 +33,17 @@
 </div>
 
 <hr />
-<h3>Mașinile Clientului</h3>
+<h3>Masinile clientului</h3>
 
 @if (Model.Client.Cars != null && Model.Client.Cars.Any())
 {
     <table class="table table-bordered">
         <thead>
             <tr>
-                <th>Marcă</th>
+                <th>Marca</th>
                 <th>Model</th>
-                <th>An</th>
-                <th>Nr. Înmatriculare</th>
+                <th>Nr. inmatriculare</th>
+                <th>Nr. talon</th>
             </tr>
         </thead>
         <tbody>
@@ -61,7 +61,7 @@
 }
 else
 {
-    <p class="text-muted">Acest client nu are nicio mașină înregistrată.</p>
+    <p class="text-muted">nicio masina inregistrata </p>
 }
 
 

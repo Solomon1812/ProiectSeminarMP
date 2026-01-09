@@ -14,23 +14,27 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="Service.Type" class="control-label"></label>
+                <label asp-for="Service.Type" class="control-label">Tipul de serviciu</label>
                 <input asp-for="Service.Type" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Service.Type" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Service.Price" class="control-label"></label>
+                <label asp-for="Service.Price" class="control-label">Pret</label>
                 <input asp-for="Service.Price" class="form-control" />
                 <span asp-validation-for="Service.Price" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Service.Description" class="control-label"></label>
+                <label asp-for="Service.DurationHours" class="control-label">Durata ore</label>
+                <input asp-for="Service.DurationHours" class="form-control" />
+                <span asp-validation-for="Service.DurationHours" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Service.Description" class="control-label">Descriere</label>
                 <input asp-for="Service.Description" class="form-control" />
                 <span asp-validation-for="Service.Description" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Service.ImageUrl" class="control-label"></label>
+                <label asp-for="Service.ImageUrl" class="control-label">Imagine</label>
                 <input asp-for="Service.ImageUrl" class="form-control" />
                 <span asp-validation-for="Service.ImageUrl" class="text-danger"></span>
             </div>

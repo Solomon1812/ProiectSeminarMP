@@ -15,22 +15,22 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Car.ID" />
             <div class="form-group">
-                <label asp-for="Car.Brand" class="control-label"></label>
+                <label asp-for="Car.Brand" class="control-label">Marca</label>
                 <input asp-for="Car.Brand" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Car.Brand" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Car.Model" class="control-label"></label>
+                <label asp-for="Car.Model" class="control-label">Model</label>
                 <input asp-for="Car.Model" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Car.Model" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Car.PlateNumber" class="control-label"></label>
+                <label asp-for="Car.PlateNumber" class="control-label">Nr inmatriculare</label>
                 <input asp-for="Car.PlateNumber" class="form-control" aria-required="true" />
                 <span asp-validation-for="Car.PlateNumber" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Car.VIN" class="control-label"></label>
+                <label asp-for="Car.VIN" class="control-label">Nr talon</label>
                 <input asp-for="Car.VIN" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Car.VIN" class="text-danger"></span>
             </div>

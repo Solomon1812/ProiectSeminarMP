@@ -13,12 +13,12 @@ namespace ProiectSeminarMP.Models
         //exemple servicii : schimbare ulei, itp, mentenanta faruri
 
         [Column(TypeName = "decimal(6,2)")]
-        [Range(0.01, 500)]
+        [Range(0.01, 800)]
         [DataType(DataType.Currency)]
         [DisplayFormat(DataFormatString = "{0:F2}", ApplyFormatInEditMode = true)]
         public decimal Price { get; set; }
 
-        [Display(Name = "Durată Estimată (Ore)")]
+        [Display(Name = "Durata estimata (ore)")]
         public int DurationHours { get; set; } 
 
         //[Display(Name = "Descriere Detaliata")]

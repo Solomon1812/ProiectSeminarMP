@@ -15,19 +15,17 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Feedback.ID" />
             <div class="form-group">
-                <label asp-for="Feedback.Comment" class="control-label"></label>
+                <label asp-for="Feedback.Comment" class="control-label">Comentariu</label>
                 <input asp-for="Feedback.Comment" class="form-control" />
                 <span asp-validation-for="Feedback.Comment" class="text-danger"></span>
             </div>
             <div class="form-group">
-<span class="text-danger">*</span>
-                <label asp-for="Feedback.Rating" class="control-label"></label>
+                <label asp-for="Feedback.Rating" class="control-label">Rating</label>
                 <input asp-for="Feedback.Rating" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Feedback.Rating" class="text-danger"></span>
             </div>
             <div class="form-group">
-<span class="text-danger">*</span>
-                <label asp-for="Feedback.DatePosted" class="control-label"></label>
+                <label asp-for="Feedback.DatePosted" class="control-label">Data Postarii</label>
                 <input asp-for="Feedback.DatePosted" class="form-control" aria-required="true"/>
                 <span asp-validation-for="Feedback.DatePosted" class="text-danger"></span>
             </div>
