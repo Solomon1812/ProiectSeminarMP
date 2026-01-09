@@ -33,18 +33,26 @@ namespace ProiectSeminarMP.Migrations
                     b.Property<int?>("CarID")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("ServiceID")
+                    b.Property<int>("ClientID")
                         .HasColumnType("int");
 
-                    b.Property<string>("Status")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime?>("FinishDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ServiceID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
                     b.HasIndex("CarID");
+
+                    b.HasIndex("ClientID");
 
                     b.HasIndex("ServiceID");
 
@@ -136,7 +144,9 @@ namespace ProiectSeminarMP.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("AppointmentID");
+                    b.HasIndex("AppointmentID")
+                        .IsUnique()
+                        .HasFilter("[AppointmentID] IS NOT NULL");
 
                     b.ToTable("Feedback");
                 });
@@ -151,6 +161,9 @@ namespace ProiectSeminarMP.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DurationHours")
+                        .HasColumnType("int");
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
@@ -173,11 +186,21 @@ namespace ProiectSeminarMP.Migrations
                         .WithMany("Appointments")
                         .HasForeignKey("CarID");
 
+                    b.HasOne("ProiectSeminarMP.Models.Client", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ProiectSeminarMP.Models.Service", "Service")
                         .WithMany("Appointments")
-                        .HasForeignKey("ServiceID");
+                        .HasForeignKey("ServiceID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Car");
+
+                    b.Navigation("Client");
 
                     b.Navigation("Service");
                 });
@@ -194,10 +217,15 @@ namespace ProiectSeminarMP.Migrations
             modelBuilder.Entity("ProiectSeminarMP.Models.Feedback", b =>
                 {
                     b.HasOne("ProiectSeminarMP.Models.Appointment", "Appointment")
-                        .WithMany()
-                        .HasForeignKey("AppointmentID");
+                        .WithOne("Feedback")
+                        .HasForeignKey("ProiectSeminarMP.Models.Feedback", "AppointmentID");
 
                     b.Navigation("Appointment");
+                });
+
+            modelBuilder.Entity("ProiectSeminarMP.Models.Appointment", b =>
+                {
+                    b.Navigation("Feedback");
                 });
 
             modelBuilder.Entity("ProiectSeminarMP.Models.Car", b =>
