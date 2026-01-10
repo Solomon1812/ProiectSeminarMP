@@ -98,12 +98,13 @@
                     {
                         @if (item.Feedback == null)
                         {
-                            <a asp-page="/Feedbacks/Create" asp-route-appointmentId="@item.ID"
+                            <a asp-page="/Feedbacks/Create" asp-route-AppointmentID="@item.ID"
                                class="btn btn-success btn-sm">Lasa recenzie</a>
                         }
                         else
                         {
-                            <span class="text-success">Recenzie trimisa</span>
+                            <a asp-page="/Feedbacks/Index" asp-route-AppointmentID="@item.ID"
+                               class="btn btn-success btn-sm">Recenzie trimisa</a>
                         }
                     }
                 </td>

@@ -19,18 +19,32 @@ namespace ProiectSeminarMP.Pages.Feedbacks
             _context = context;
         }
 
+        [BindProperty(SupportsGet = true)]
+        public int? AppointmentID { get; set; }
+
         public IActionResult OnGet()
         {
-        ViewData["AppointmentID"] = new SelectList(_context.Appointment, "ID", "ID");
+            //ia apptID din URL
+            if (AppointmentID != null)
+            {
+                Feedback = new Feedback { AppointmentID = AppointmentID };
+            }
+
+            ViewData["AppointmentID"] = new SelectList(_context.Appointment, "ID", "ID");
             return Page();
         }
 
         [BindProperty]
         public Feedback Feedback { get; set; } = default!;
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
+
         public async Task<IActionResult> OnPostAsync()
         {
+            Feedback.DatePosted = DateTime.Now;
+
+            ModelState.Remove("Feedback.DatePosted");
+            ModelState.Remove("Feedback.Appointment");
+
             if (!ModelState.IsValid)
             {
                 return Page();

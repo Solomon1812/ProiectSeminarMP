@@ -1,0 +1,129 @@
+returnUrl ??= Url.Content("~/");
+ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+if (ModelState.IsValid)
+{
+    var user = CreateUser();
+
+    await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
+    await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
+
+    var result = await _userManager.CreateAsync(user, Input.Password);
+
+    if (result.Succeeded)
+    {
+        _logger.LogInformation("User created a new account with password.");
+
+        if (Client == null) Client = new Client();
+
+        Client.FirstName = Input.FirstName;
+        Client.LastName = Input.LastName;
+        Client.Email = Input.Email;
+
+        _context.Client.Add(Client);
+        await _context.SaveChangesAsync();
+
+        var role = await _userManager.AddToRoleAsync(user, "User");
+
+        var userId = await _userManager.GetUserIdAsync(user);
+        var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+        code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+        var callbackUrl = Url.Page(
+            "/Account/ConfirmEmail",
+            pageHandler: null,
+            values: new
+            {
+                area = "Identity",
+                userId = userId,
+                code = code,
+                returnUrl = returnUrl
+            },
+            protocol: Request.Scheme);
+
+        await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
+            $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+
+        if (_userManager.Options.SignIn.RequireConfirmedAccount)
+        {
+            return RedirectToPage("RegisterConfirmation", new { email = Input.Email, returnUrl = returnUrl });
+        }
+        else
+        {
+            await _signInManager.SignInAsync(user, isPersistent: false);
+            return LocalRedirect(returnUrl);
+        }
+    }
+
+    foreach (var error in result.Errors)
+    {
+        ModelState.AddModelError(string.Empty, error.Description);
+    }
+}
+
+return Page();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+https://10.151.1.141:45455/
+https://10.151.1.141:45455/
+https:///
+
+
+10.151.1.141:45455
+10.151.1.141:45455
+
+
+
+in branch3 de pe github am adaugat si partea de Identity, cu register (care transmite direct datele spre bd) si login
+
+si pagini autorizate - numai admin poate adauga si sterge servicii si mecanici din lista
+
+am adaugat si paginile CRUD la appointments
+
+pentru urmatoarele updates, eventual la MAUI ma gandeam sa 
+•poata face clientii programari
+•cand sunt logged in, sa vada cate zile mai sunt pana e gata masina
+•sa plateasca online maybe?? asta s ar putea si pe web
+•da dea review la serviciu
+
+ok so branch4
+am adaugat controllere pentru toate clasele (pentru api)
+am sters clasa mechanic ca mi-am dat seama ca nu prea era de ajutor, si am adaugat clasa feedback (pentru dupa programari, clientii sa lase feedbck)
+am instalat swagger care e ceva extension, tot pentru apis
+si am instalat NewtonSoft.JSON (similar ca la lab11) pentru maui
+and uhh thats about it i believe
+
+am pus ca doar admin sa poata edita, crea, sterge - services, clients si cars
+logica ar fi ca un client isi face programare, si apoi de la receptia service ului ii incarca in aplicatie actele (VIN, platenumber)
+si apoi clientul sa poata vedea in cont masina X e in service momentan, face urmatoarele servicii (itp, vulcanizare etc) si e gata in X zile
+si cand e gata, sa poti face review/feedback
+
+branch5
+la service: durate  : ziua de predare + nr zile serviciu
+programarea are status
+client loggs in and goes to "your appoitments". then "create new". where they have the form in the picture. ar trebui sa aiba campuri de genul serviciu, date disponibile, data finalizare lucrari, pret. si apoi clinetul sa vina la service, si admin sa i intrduca datele masinii - abia atunci o programare sa fie confirmata. si apoi clientul sa poata vedea Programarea X pe masina Y dureaza Z zile. si sa aiba un istoric salvat al masinilor (per client) si lucrarilor (per masina) efectuate pana in prezent
+adaugat DurationHours in Service class
+adaugat Enum States pentru Appointments { pending, confirmed etc} si reqDate si FinDate (=ReqDate + service duration)
+client creeaza programare: drop down serviciu, zi / ora predare
+admin intra la appointments/edit zona admin, inregistreaza masina clientului,si marcheaza comanda ca fiind primita
+cand e marcata ca finished, clientul poate lasa feedback
+
+branch6
+ProiectSeminarMPMAUI
+facut IRestService si RestService ca in lab11
+facut ListEntryPage si App.xaml.cs
+
+
