@@ -36,6 +36,7 @@ namespace ProiectSeminarMP.Pages.Feedbacks
             }
 
             Feedback = await query.ToListAsync();
+
         }
     }
 }
