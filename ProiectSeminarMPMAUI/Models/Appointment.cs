@@ -24,11 +24,13 @@ namespace ProiectSeminarMPMAUI.Models
 
 
         public DateTime? FinishDate { get; set; } // = reqDate + service duration
+
+       
         public AppointmentStatus Status { get; set; } //default Pending
 
 
-        public int ClientID { get; set; }
-        public Client Client { get; set; }
+        public int? ClientID { get; set; }
+        public Client? Client { get; set; }
 
         //completat de admin cand vine clientul la unitate
         public int? CarID { get; set; }

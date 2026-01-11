@@ -31,5 +31,17 @@ namespace ProiectSeminarMPMAUI.Data
         {
             return restService.DeleteAppointmentAsync(item.ID);
         }
+
+        // GET CLIENT BY EMAIL AFTER LOGIN
+        public Task<Client> GetClientByEmailAsync(string email)
+        {
+            return restService.GetClientByEmailAsync(email);
+        }
+
+        //Get serv list
+        public Task<List<Service>> GetServicesAsync()
+        {
+            return restService.GetServicesAsync();
+        }
     }
 }

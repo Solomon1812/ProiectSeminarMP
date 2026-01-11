@@ -33,7 +33,7 @@ namespace ProiectSeminarMP.Migrations
                     b.Property<int?>("CarID")
                         .HasColumnType("int");
 
-                    b.Property<int>("ClientID")
+                    b.Property<int?>("ClientID")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("FinishDate")
@@ -188,9 +188,7 @@ namespace ProiectSeminarMP.Migrations
 
                     b.HasOne("ProiectSeminarMP.Models.Client", "Client")
                         .WithMany()
-                        .HasForeignKey("ClientID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ClientID");
 
                     b.HasOne("ProiectSeminarMP.Models.Service", "Service")
                         .WithMany("Appointments")

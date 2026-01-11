@@ -10,7 +10,7 @@ using ProiectSeminarMP.Models;
 
 namespace ProiectSeminarMP.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/services")]
     [ApiController]
     public class ServicesController : ControllerBase
     {
@@ -21,9 +21,9 @@ namespace ProiectSeminarMP.Controllers
             _context = context;
         }
 
-        // GET: api/Services
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Service>>> GetService()
+        // GET: api/services
+        [HttpGet] //afisarea serv in appt entrylist
+        public async Task<ActionResult<IEnumerable<Service>>> GetServicesApi()
         {
             return await _context.Service.ToListAsync();
         }

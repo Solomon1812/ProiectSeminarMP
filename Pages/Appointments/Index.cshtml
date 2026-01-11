@@ -93,6 +93,7 @@
                     <a asp-page="./Edit" asp-route-id="@item.ID">Edit/Receptie</a> |
                     <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                     <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+
                     
                     @if (item.Status.ToString() == "Finished")
                     {

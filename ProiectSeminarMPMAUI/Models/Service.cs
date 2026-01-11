@@ -35,6 +35,14 @@ namespace ProiectSeminarMPMAUI.Models
             }
         }
 
+        public string TypeAndDurationHours
+        {
+            get
+            {
+                return $"{Type} - {DurationHours} H";
+            }
+        }
+
         public ICollection<Appointment>? Appointments { get; set; }
 
     }

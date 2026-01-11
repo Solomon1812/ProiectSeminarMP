@@ -6,11 +6,24 @@
 
     <VerticalStackLayout Spacing="20" Padding="20">
 
+        <Label Text="Alege Serviciul:" FontSize="18" FontAttributes="Bold"/>
+
+            <Picker x:Name="servicePicker"
+                Title="Selecteaza un serviciu"
+                ItemDisplayBinding="{Binding TypeAndDurationHours}"
+                />
+
         <Label Text="Alege data:" FontSize="18" FontAttributes="Bold"/>
 
         <DatePicker x:Name="datePicker" 
                     Format="dd/MM/yyyy"
-                    MinimumDate="01/01/2024"/>
+                    MinimumDate="01/01/2026"/>
+        
+        <Label Text="Alege ora:" FontSize="18" FontAttributes="Bold"/>
+        
+        <TimePicker x:Name="timePicker"
+                    Format="HH:mm"/>
+
 
         <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
             <Button Text="Save" 
@@ -23,6 +36,8 @@
                     BackgroundColor="Red" 
                     WidthRequest="120"/>
         </HorizontalStackLayout>
+
+        
 
     </VerticalStackLayout>
 </ContentPage>

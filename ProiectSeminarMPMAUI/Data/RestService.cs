@@ -62,15 +62,14 @@ namespace ProiectSeminarMPMAUI.Data
                     {
                         items = System.Text.Json.JsonSerializer.Deserialize<List<Appointment>>(content, _serializerOptions);
 
-                        // Daca deserializarea merge, dar lista e goala, inseamna ca DB e goala
+                        //  deserialize merge, lista goal
                         if (items.Count == 0)
                         {
-                            App.Current.MainPage.DisplayAlert("Server Raspunde", "JSON primit: " + preview, "OK");
+                            App.Current.MainPage.DisplayAlert("Server rasp", "JSON primit: " + preview, "OK");
                         }
                     }
                     catch (Exception jsonEx)
                     {
-                        // AICI E PROBLEMA TA! 
                         await App.Current.MainPage.DisplayAlert("Eroare JSON",
                             $"Nu pot traduce datele!\nServerul a trimis: {preview}\nEroarea: {jsonEx.Message}", "OK");
                     }
@@ -83,7 +82,7 @@ namespace ProiectSeminarMPMAUI.Data
             }
             catch (Exception ex)
             {
-                await App.Current.MainPage.DisplayAlert("Eroare Fatala", ex.Message, "OK");
+                await App.Current.MainPage.DisplayAlert("Eroare fatala", ex.Message, "OK");
             }
 
             return items;
@@ -103,21 +102,33 @@ namespace ProiectSeminarMPMAUI.Data
 
                 if (isNewItem)
                 {
+                    //await App.Current.MainPage.DisplayAlert("Eroare", "POINT1", "OK");
+                    // Vezi exact ce trimiti la server
+                   // await App.Current.MainPage.DisplayAlert("JSON Trimis", json, "OK");
                     // POST: Adaugare noua
                     response = await client.PostAsync(RestUrl + "mobile", content);
                 }
                 else
                 {
+                    //await App.Current.MainPage.DisplayAlert("Eroare", "POINT2", "OK");
                     // PUT: Modificare existenta
                     response = await client.PutAsync(RestUrl + "mobile/" + item.ID, content);
                 }
 
                 if (response.IsSuccessStatusCode)
                 {
+                    //await App.Current.MainPage.DisplayAlert("Eroare", "POINT3", "OK");
                     Console.WriteLine(@"\tAppointment successfully saved.");
                 }
                 else
                 {
+                    //await App.Current.MainPage.DisplayAlert("Eroare", "POINT4", "OK");
+                    string errorContent = await response.Content.ReadAsStringAsync();
+
+                    // Afisam codul (ex: 400, 404, 500) si mesajul
+                    //await App.Current.MainPage.DisplayAlert("Eroare Server",
+                        //$"Cod: {response.StatusCode}\nMesaj: {errorContent}", "OK");
+
                     Console.WriteLine(@"\tERROR saving data: " + response.StatusCode);
                 }
             }
@@ -178,6 +189,31 @@ namespace ProiectSeminarMPMAUI.Data
             }
 
             return null; 
+        }
+
+
+        //get service list
+        public async Task<List<Service>> GetServicesAsync()
+        {
+            List<Service> services = new List<Service>();
+            try
+            {
+                // URL https://localhost:7138/api/services
+
+                string url = "https://localhost:7138/api/services"; 
+
+                HttpResponseMessage response = await client.GetAsync(url);
+                if (response.IsSuccessStatusCode)
+                {
+                    string content = await response.Content.ReadAsStringAsync();
+                    services = System.Text.Json.JsonSerializer.Deserialize<List<Service>>(content, _serializerOptions);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Eroare la servicii: " + ex.Message);
+            }
+            return services;
         }
     }
 }
