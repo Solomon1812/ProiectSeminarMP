@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProiectSeminarMPMAUI.AppointmentPage"
+             Title="Lista Programari">
+
+    <Grid Padding="10" RowDefinitions="Auto, *">
+        <Button Text="Adauga Programare"
+                Clicked="OnAddClicked"
+                Grid.Row="0"
+                Margin="0,0,0,10"/>
+
+        <CollectionView x:Name="listView"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" BorderColor="Gray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Service.Name , TargetNullValue='Serviciu nespecificat'}" 
+                                    FontSize="18" 
+                                    FontAttributes="Bold" />
+
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="{Binding RequestDate, StringFormat='{0:dd/MM/yyyy}'}" TextColor="Gray" />
+                                <Label Text="{Binding Status}" TextColor="Blue" />
+                                <Label Text="{Binding Client.FullName}" TextColor="Black" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding Car.PlateNumber, StringFormat='Masina: {0}', TargetNullValue='Fara masina'}" 
+                       FontSize="12" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

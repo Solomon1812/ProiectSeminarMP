@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProiectSeminarMPMAUI.AppointmentEntryPage"
+             Title="Programare noua">
+
+    <VerticalStackLayout Spacing="20" Padding="20">
+
+        <Label Text="Alege data:" FontSize="18" FontAttributes="Bold"/>
+
+        <DatePicker x:Name="datePicker" 
+                    Format="dd/MM/yyyy"
+                    MinimumDate="01/01/2024"/>
+
+        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+            <Button Text="Save" 
+                    Clicked="OnSaveClicked" 
+                    BackgroundColor="Green" 
+                    WidthRequest="120"/>
+
+            <Button Text="Cancel" 
+                    Clicked="OnCancelClicked" 
+                    BackgroundColor="Red" 
+                    WidthRequest="120"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

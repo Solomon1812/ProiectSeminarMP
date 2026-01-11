@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using ProiectSeminarMP.Data;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -51,25 +52,19 @@ builder.Services.AddRazorPages(options =>
 
 
 //API
-builder.Services.AddControllers().AddNewtonsoftJson(); 
-
-builder.Services.AddEndpointsApiExplorer(); 
-builder.Services.AddSwaggerGen();           
+//builder.Services.AddControllers().AddNewtonsoftJson();
 
 
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+        options.JsonSerializerOptions.WriteIndented = true;
+    });
 
 
-
-
-
-
-
-
-
-
-
-
-
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 
 var app = builder.Build();
@@ -94,6 +89,7 @@ if (app.Environment.IsDevelopment())
 
 
 
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -109,6 +105,7 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.MapControllers();
 app.MapRazorPages();
 
 app.Run();

@@ -1,16 +1,18 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
+using ProiectSeminarMP.Data;
+using ProiectSeminarMP.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ProiectSeminarMP.Data;
-using ProiectSeminarMP.Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace ProiectSeminarMP.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/mobile")]
     [ApiController]
     public class AppointmentsController : ControllerBase
     {
@@ -23,12 +25,24 @@ namespace ProiectSeminarMP.Controllers
 
         // GET: api/Appointments
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Appointment>>> GetAppointment()
+        public async Task<ActionResult<IEnumerable<Appointment>>> GetAppointment([FromQuery] string? email)
         {
-            return await _context.Appointment.ToListAsync();
+            var query = _context.Appointment
+            .Include(a => a.Client)   
+            .Include(a => a.Car)      
+            .Include(a => a.Service)
+            .AsQueryable();
+
+            // email filter
+            if (!string.IsNullOrEmpty(email))
+            {
+                query = query.Where(a => a.Client != null && a.Client.Email == email);
+            }
+
+            return await query.ToListAsync();
         }
 
-        // GET: api/Appointments/5
+        // GET: api/Appointments
         [HttpGet("{id}")]
         public async Task<ActionResult<Appointment>> GetAppointment(int id)
         {
@@ -42,8 +56,7 @@ namespace ProiectSeminarMP.Controllers
             return appointment;
         }
 
-        // PUT: api/Appointments/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+        // PUT: api/Appointments
         [HttpPut("{id}")]
         public async Task<IActionResult> PutAppointment(int id, Appointment appointment)
         {
@@ -74,7 +87,6 @@ namespace ProiectSeminarMP.Controllers
         }
 
         // POST: api/Appointments
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<Appointment>> PostAppointment(Appointment appointment)
         {

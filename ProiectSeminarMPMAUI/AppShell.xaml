@@ -9,7 +9,7 @@
 
     <ShellContent
         Title="Programari"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        ContentTemplate="{DataTemplate local:AppointmentPage}"
+        Route="AppointmentPage" />
 
 </Shell>

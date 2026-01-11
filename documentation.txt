@@ -121,9 +121,18 @@ client creeaza programare: drop down serviciu, zi / ora predare
 admin intra la appointments/edit zona admin, inregistreaza masina clientului,si marcheaza comanda ca fiind primita
 cand e marcata ca finished, clientul poate lasa feedback
 
-branch6
+-----fisiere separate merge run, nu git
+-----acelasi fisier nu merge run, merge git
+
+branch6 / maui_4
 ProiectSeminarMPMAUI
 facut IRestService si RestService ca in lab11
-facut ListEntryPage si App.xaml.cs
-
+facut ListEntryPage si App.xsaml.cs
+facut LoginPge si AppointmentPage
+schimbat url ApptsController [Route("api/mobile")] port 7138
+filtrare programari dupa ClientID
+User logs in with email and pass, they have a list of their appointments
+Admin sees all appointments
+La login, cautam clientul dupa email introdus (rest service - GetClientByEmailAsync) si ii gasim id -ul din bd CurrUserID
+cream programare cu acel ID
 

@@ -14,8 +14,18 @@ namespace ProiectSeminarMPMAUI.Models
 
         public string Type { get; set; }
         //exemple servicii : schimbare ulei, itp, mentenanta faruri
+
+        
         public decimal Price { get; set; }
+
+        
         public int DurationHours { get; set; }
+
+        
+        public string? Description { get; set; }
+
+        
+        public string? ImageUrl { get; set; }
 
         public string NameWithPrice
         {
@@ -24,6 +34,8 @@ namespace ProiectSeminarMPMAUI.Models
                 return $"{Type} - {Price} RON";
             }
         }
+
+        public ICollection<Appointment>? Appointments { get; set; }
 
     }
 }
